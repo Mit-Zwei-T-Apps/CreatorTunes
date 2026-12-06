@@ -216,7 +216,20 @@ ipcMain.handle('open-audio-library', () => {
   audioWin.webContents.session.on('will-download', (_ev, item) => {
     item.setSavePath(path.join(db.settings.downloadFolder, item.getFilename()));
   });
-  audioWin.loadURL('https://studio.youtube.com/');
+  // Go straight to the Audio Library. If Studio still lands on the channel dashboard,
+  // jump to the /music page of that channel once.
+  let jumped = false;
+  const jumpToMusic = (_e, url) => {
+    if (jumped) return;
+    const mt = /^https:\/\/studio\.youtube\.com\/channel\/([\w-]+)(?:\/(?:videos|dashboard|analytics)\b.*)?\/?$/.exec(url);
+    if (mt && !url.includes('/music')) {
+      jumped = true;
+      audioWin.loadURL(`https://studio.youtube.com/channel/${mt[1]}/music`);
+    }
+  };
+  audioWin.webContents.on('did-navigate', jumpToMusic);
+  audioWin.webContents.on('did-navigate-in-page', jumpToMusic);
+  audioWin.loadURL(config.audioLibraryUrl);
 });
 
 ipcMain.handle('open-external', (_e, url) => {
