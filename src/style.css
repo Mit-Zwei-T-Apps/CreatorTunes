@@ -1,0 +1,51 @@
+:root { --bg:#121212; --panel:#181818; --card:#1f1f1f; --hover:#2a2a2a; --text:#f1f1f1; --muted:#a0a0a0; --accent:#ff2d55; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 "Segoe UI", system-ui, sans-serif; }
+button { font:inherit; color:inherit; background:var(--card); border:0; border-radius:8px; padding:7px 12px; cursor:pointer; }
+button:hover { background:var(--hover); }
+button.primary { background:var(--accent); color:#fff; font-weight:600; }
+button.primary:hover { filter:brightness(1.1); }
+button.wide { width:100%; margin-top:auto; }
+input[type=search], input[type=text], select { background:var(--card); color:var(--text); border:1px solid #333; border-radius:8px; padding:8px 10px; font:inherit; }
+#app { display:grid; grid-template-columns:230px 1fr; grid-template-rows:1fr 88px; height:100vh; }
+#side { background:var(--panel); padding:16px; display:flex; flex-direction:column; gap:6px; overflow:auto; grid-row:1; }
+.logo { font-size:20px; font-weight:800; color:var(--accent); margin-bottom:12px; }
+nav { display:flex; flex-direction:column; gap:2px; }
+nav button, #playlists button { background:none; text-align:left; width:100%; }
+nav button.active, #playlists button.active { background:var(--hover); }
+.side-title { color:var(--muted); margin-top:16px; display:flex; justify-content:space-between; align-items:center; text-transform:uppercase; font-size:11px; letter-spacing:.08em; }
+.side-title button { padding:0 8px; font-size:16px; }
+#main { grid-row:1; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+#top { display:flex; align-items:center; gap:14px; padding:16px 24px; }
+#top h1 { margin:0; font-size:22px; white-space:nowrap; }
+#search { flex:1; max-width:460px; }
+#tools { display:flex; gap:8px; margin-left:auto; align-items:center; color:var(--muted); }
+#content { flex:1; overflow:auto; padding:0 24px 24px; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; color:var(--muted); font-weight:500; padding:6px 8px; border-bottom:1px solid #2a2a2a; position:sticky; top:0; background:var(--bg); }
+td { padding:8px; border-bottom:1px solid #1d1d1d; }
+tr.row:hover { background:var(--card); }
+tr.playing td:nth-child(2) { color:var(--accent); font-weight:600; }
+td.act { white-space:nowrap; text-align:right; }
+td.act button { background:none; padding:3px 7px; }
+.fav { color:var(--muted); } .fav.on { color:var(--accent); }
+.muted { color:var(--muted); }
+.empty { color:var(--muted); padding:60px 0; text-align:center; line-height:1.8; }
+.badge { background:#2b2b2b; border-radius:99px; padding:1px 8px; font-size:12px; color:var(--muted); }
+.badge.have { background:#1f3d2a; color:#7fe3a0; }
+.form { display:grid; gap:12px; max-width:560px; }
+.form label { display:grid; gap:4px; color:var(--muted); }
+.form .line { display:flex; gap:8px; }
+.form .line input { flex:1; }
+#player { grid-column:1 / span 2; grid-row:2; background:var(--panel); border-top:1px solid #262626; display:grid; grid-template-columns:1fr 2fr 1fr; align-items:center; padding:0 20px; gap:20px; }
+.now { min-width:0; } #nowTitle { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#nowArtist, #nowAttr { color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.controls { display:grid; gap:4px; }
+.buttons { display:flex; justify-content:center; gap:8px; }
+.buttons button { background:none; font-size:16px; } .buttons button.on { color:var(--accent); }
+.buttons .play { background:#fff; color:#000; width:38px; height:38px; border-radius:50%; padding:0; }
+.seek { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; } .seek input { flex:1; }
+.vol { display:flex; justify-content:flex-end; align-items:center; gap:8px; }
+input[type=range] { accent-color:var(--accent); }
+#toast { position:fixed; bottom:100px; left:50%; transform:translateX(-50%); background:#333; padding:10px 18px; border-radius:8px; opacity:0; transition:opacity .25s; pointer-events:none; }
+#toast.show { opacity:1; }

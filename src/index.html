@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src yt-media:; style-src 'self' 'unsafe-inline'">
+<title>Creator Tunes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="logo">▶ Creator Tunes</div>
+    <nav>
+      <button data-view="library" class="active" data-i18n="library">Library</button>
+      <button data-view="favorites" data-i18n="favorites">Favorites</button>
+      <button data-view="catalog" data-i18n="catalog">Catalog</button>
+      <button data-view="wishlist" data-i18n="wishlist">Wishlist</button>
+      <button data-view="settings" data-i18n="settings">Settings</button>
+    </nav>
+    <div class="side-title"><span data-i18n="playlists">Playlists</span> <button id="newPlaylist" data-i18n-title="newPlaylist" title="New playlist">+</button></div>
+    <div id="playlists"></div>
+    <button id="openLib" class="primary wide" data-i18n="openLib">Open Audio Library</button>
+  </aside>
+
+  <main id="main">
+    <header id="top">
+      <h1 id="viewTitle">Library</h1>
+      <input id="search" type="search" placeholder="Search by title, artist, genre, mood …">
+      <div id="tools"></div>
+    </header>
+    <section id="content"></section>
+  </main>
+
+  <footer id="player">
+    <div class="now"><div id="nowTitle">Nothing selected</div><div id="nowArtist"></div><div id="nowAttr"></div></div>
+    <div class="controls">
+      <div class="buttons">
+        <button id="shuffle" data-i18n-title="shuffle" title="Shuffle">⤨</button>
+        <button id="prev" data-i18n-title="prev" title="Previous">⏮</button>
+        <button id="play" class="play" data-i18n-title="play" title="Play">▶</button>
+        <button id="next" data-i18n-title="next" title="Next">⏭</button>
+        <button id="repeat" data-i18n-title="repeat" title="Repeat">⟲</button>
+      </div>
+      <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+    </div>
+    <div class="vol">🔊 <input id="volume" type="range" min="0" max="100" value="80"></div>
+  </footer>
+</div>
+<audio id="audio"></audio>
+<div id="toast"></div>
+<script src="i18n.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

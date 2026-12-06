@@ -1,0 +1,42 @@
+{
+  "name": "creator-tunes",
+  "version": "0.1.0",
+  "description": "Creator Tunes - Player fuer Songs aus der YouTube Audio Library",
+  "author": "Matteo Mit Zwei T",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "music-metadata": "7.14.0"
+  },
+  "devDependencies": {
+    "electron": "33.2.0",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "de.mitzweit.creatortunes",
+    "productName": "Creator Tunes",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.music",
+      "identity": null
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Audio"
+    }
+  }
+}
