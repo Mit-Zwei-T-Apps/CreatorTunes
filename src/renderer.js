@@ -168,7 +168,7 @@ $('#newPlaylist').onclick = async () => {
   if (name && name.trim()) reload(await api.playlist('create', { name: name.trim() }));
 };
 
-$('#content').addEventListener('click', async (e) => {
+async function onClick(e) {
   const c = $('#content');
   const btn = e.target.closest('button');
   const row = e.target.closest('tr.row');
@@ -201,7 +201,7 @@ $('#content').addEventListener('click', async (e) => {
     btn.disabled = true; btn.textContent = t('loading');
     const r = await api.refreshCatalog();
     db = r.db;
-    lastCatalogMsg = r.ok ? t('catalogStatus', { count: r.count, fresh: r.fresh }) : t('offline');
+    lastCatalogMsg = r.ok ? t('catalogStatus', { count: r.count, fresh: r.fresh }) : t('offline') + ' (' + r.error + ')';
     if (!r.ok) toast(t('catalogFail') + r.error);
     render();
   }
@@ -223,7 +223,10 @@ $('#content').addEventListener('click', async (e) => {
   if (btn.id === 'plPlay') { queue = JSON.parse(c.dataset.list); if (queue.length) playAt(0); }
   if (btn.id === 'plRename') { const n = await ask(t('newName')); if (n && n.trim()) reload(await api.playlist('rename', { id: view.slice(3), name: n.trim() })); }
   if (btn.id === 'plDelete' && confirm(t('confirmDeletePl'))) { reload(await api.playlist('delete', { id: view.slice(3) })); go('library'); }
-});
+}
+// Buttons live both in the content area and in the header toolbar
+$('#content').addEventListener('click', onClick);
+$('#tools').addEventListener('click', onClick);
 
 api.onLibraryChanged(async (n) => { db = await api.state(); render(); if (n) toast(n === 1 ? t('newSong') : t('newSongs', { n })); });
 
@@ -267,4 +270,14 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); $('#play').click(); }
 });
 
-(async () => { db = await api.state(); render(); })();
+(async () => {
+  db = await api.state();
+  render();
+  // Load the catalog in the background on startup; keep the cached one if offline
+  try {
+    const r = await api.refreshCatalog();
+    db = r.db;
+    if (r.ok) lastCatalogMsg = t('catalogStatus', { count: r.count, fresh: r.fresh });
+    render();
+  } catch { /* offline: keep cache */ }
+})();
