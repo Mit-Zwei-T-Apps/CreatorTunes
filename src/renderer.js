@@ -28,7 +28,13 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g,
 const toast = (msg) => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3000); };
 const trackById = (id) => db.tracks.find((x) => x.id === id);
 const q = () => norm($('#search').value);
-const matches = (o, query) => !query || norm([o.title, o.artist, o.genre, o.mood].join(' ')).includes(query);
+const hay = new WeakMap();
+const matches = (o, query) => {
+  if (!query) return true;
+  let h = hay.get(o);
+  if (h === undefined) { h = norm([o.title, o.artist, o.genre, o.mood].join(' ')); hay.set(o, h); }
+  return query.split(' ').every((w) => h.includes(w)); // every word must match, e.g. "angry rock"
+};
 
 // Custom input dialog (prompt() does not exist in Electron)
 function ask(text, options) {
@@ -109,7 +115,10 @@ function render() {
     tools.innerHTML = `<span>${esc(lastCatalogMsg)}</span><button id="refreshCat" class="primary">${esc(t('refresh'))}</button>`;
     const have = new Set(db.tracks.map((x) => norm(x.artist + ' ' + x.title)));
     const haveTitle = new Set(db.tracks.map((x) => norm(x.title)));
-    const list = db.catalogCache.filter((s) => matches(s, query));
+    const found = db.catalogCache.filter((s) => matches(s, query));
+    const MAX_ROWS = 200; // keep the UI fast with thousands of songs
+    const list = found.slice(0, MAX_ROWS);
+    const notice = found.length > MAX_ROWS ? `<p class="muted">${esc(t('showingFirst', { n: MAX_ROWS, total: found.length }))}</p>` : '';
     c.innerHTML = `
       <details style="margin-bottom:16px"><summary class="muted" style="cursor:pointer">${esc(t('suggestSummary'))}</summary>
         <div class="form" style="margin-top:12px">
@@ -117,14 +126,14 @@ function render() {
           <label>${esc(t('colArtist'))}<input type="text" id="sgArtist"></label>
           <div class="line"><input type="text" id="sgGenre" placeholder="${esc(t('genrePh'))}"><input type="text" id="sgMood" placeholder="${esc(t('moodPh'))}"><input type="text" id="sgLength" placeholder="${esc(t('lengthPh'))}"></div>
           <div><button id="sgSend" class="primary">${esc(t('suggestSend'))}</button> <span class="muted">${esc(t('suggestHint'))}</span></div>
-        </div></details>` +
+        </div></details>` + notice +
       (list.length ? `<table><thead><tr><th>${esc(t('colTitle'))}</th><th>${esc(t('colArtist'))}</th><th>${esc(t('colGenre'))}</th><th>${esc(t('colMood'))}</th><th>${esc(t('colLength'))}</th><th></th></tr></thead><tbody>` +
         list.map((s) => {
           const owned = have.has(norm((s.artist || '') + ' ' + (s.title || ''))) || haveTitle.has(norm(s.title));
-          return `<tr class="row" data-ci="${db.catalogCache.indexOf(s)}"><td>${esc(s.title)}</td><td>${esc(s.artist)}</td><td class="muted">${esc(s.genre)}</td><td class="muted">${esc(s.mood)}</td><td class="muted">${esc(s.length || s.duration)}</td>
+          return `<tr class="row" data-ci="${db.catalogCache.indexOf(s)}"><td>${esc(s.title)}${s.attribution ? ' <span class="badge" title="' + esc(s.license || '') + '">' + esc(t('attribution')) + '</span>' : ''}</td><td>${esc(s.artist)}</td><td class="muted">${esc(s.genre)}</td><td class="muted">${esc(s.mood)}</td><td class="muted">${esc(s.length || s.duration)}</td>
           <td class="act">${owned ? `<span class="badge have">${esc(t('downloaded'))}</span>` : `<button data-act="wish">${esc(t('remember'))}</button>`}</td></tr>`;
         }).join('') + '</tbody></table>'
-        : `<div class="empty">${t('catalogEmpty')}</div>`);
+        : `<div class="empty">${db.catalogCache.length ? t('noResults') : t('catalogEmpty')}</div>`);
   }
 
   if (view === 'wishlist') {

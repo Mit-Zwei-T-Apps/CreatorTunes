@@ -24,7 +24,9 @@ window.I18N = {
     createPlaylistFirst: 'Create a playlist first (+ on the left).', added: 'Added',
     confirmRemove: 'Remove from library? (The file stays on your disk but is picked up again on “Rescan” while it is in the folder.)',
     confirmDeletePl: 'Delete playlist?', newSongs: '{n} new songs in the library', newSong: '1 new song in the library',
-    noNewSongs: 'No new songs', attributionPrefix: 'Attribution: '
+    noNewSongs: 'No new songs', attributionPrefix: 'Attribution: ',
+    noResults: 'No songs match your search.',
+    showingFirst: 'Showing the first {n} of {total} songs – use the search to narrow it down (e.g. “angry rock”).'
   },
   de: {
     library: 'Bibliothek', favorites: 'Favoriten', catalog: 'Katalog', wishlist: 'Merkliste', settings: 'Einstellungen',
@@ -50,6 +52,8 @@ window.I18N = {
     createPlaylistFirst: 'Lege zuerst links eine Playlist an (+).', added: 'Hinzugefügt',
     confirmRemove: 'Aus der Bibliothek entfernen? (Die Datei bleibt auf deiner Festplatte, wird aber bei „Neu einlesen“ wieder aufgenommen, solange sie im Ordner liegt.)',
     confirmDeletePl: 'Playlist löschen?', newSongs: '{n} neue Songs in der Bibliothek', newSong: '1 neuer Song in der Bibliothek',
-    noNewSongs: 'Keine neuen Songs', attributionPrefix: 'Namensnennung: '
+    noNewSongs: 'Keine neuen Songs', attributionPrefix: 'Namensnennung: ',
+    noResults: 'Keine Songs passen zu deiner Suche.',
+    showingFirst: 'Die ersten {n} von {total} Songs werden angezeigt – mit der Suche eingrenzen (z. B. „angry rock“).'
   }
 };

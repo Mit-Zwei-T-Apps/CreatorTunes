@@ -1,6 +1,6 @@
-// Hier stehen die Repo-Angaben. Bei Bedarf anpassen (oder in der App unter Einstellungen aendern).
+// Repository settings. Adjust if needed (or change them in the app under Settings).
 module.exports = {
-  // GitHub-Besitzer der Repos (Organisation oder Benutzer)
+  // GitHub owner of the repos (organization or user)
   owner: 'Mit-Zwei-T-Apps',
   catalogRepo: 'CreatorTunes-Catalog',
   branch: 'main',

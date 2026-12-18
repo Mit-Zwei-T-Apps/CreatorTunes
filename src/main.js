@@ -10,7 +10,7 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 let win, audioWin, watcher;
-let mm; // music-metadata (dynamisch geladen)
+let mm; // music-metadata (loaded dynamically)
 
 const dataFile = () => path.join(app.getPath('userData'), 'creatortunes.json');
 
@@ -22,10 +22,10 @@ const defaults = () => ({
     branch: config.branch,
     language: 'en'
   },
-  tracks: [],      // heruntergeladene Songs
+  tracks: [],      // downloaded songs
   playlists: [],   // {id, name, trackIds}
   wishlist: [],    // {id, title, artist, note}
-  catalogCache: [] // letzter Stand des Katalogs
+  catalogCache: [] // last known state of the catalog
 });
 
 function load() {
@@ -55,10 +55,10 @@ async function readTrack(file) {
     if (c.genre && c.genre.length) t.genre = c.genre.join(', ');
     t.duration = meta.format.duration || 0;
     const comment = (c.comment || []).map((x) => (typeof x === 'string' ? x : x.text)).join(' ');
-    // Pflicht-Angabe (Namensnennung) erkennen, falls im Kommentar/Copyright vorhanden
+    // Detect a required attribution (credit) if present in the comment/copyright tags
     const text = [comment, (c.copyright || '')].join(' ');
     if (/attribution|creative commons|cc by|namensnennung/i.test(text)) t.attribution = text.trim();
-  } catch { /* Datei ohne lesbare Tags: Dateiname bleibt als Titel */ }
+  } catch { /* File without readable tags: the file name stays as the title */ }
   return t;
 }
 
@@ -74,7 +74,7 @@ async function scan() {
   const known = new Set(db.tracks.map((t) => t.path));
   for (const f of files) {
     if (known.has(f)) continue;
-    // Nur Dateien aufnehmen, die zur Audio Library passen koennten: alle Audiodateien im Ordner
+    // Add every audio file found in the download folder
     db.tracks.push(await readTrack(f));
     added++;
   }
@@ -95,7 +95,7 @@ function startWatch() {
         if (n && win) win.webContents.send('library-changed', n);
       }, 1500);
     });
-  } catch { /* Ordner nicht ueberwachbar */ }
+  } catch { /* Folder cannot be watched */ }
 }
 
 function catalogUrl() {
@@ -212,7 +212,7 @@ ipcMain.handle('open-audio-library', () => {
     width: 1100, height: 800, title: 'YouTube Audio Library',
     webPreferences: { partition: 'persist:youtube', contextIsolation: true, nodeIntegration: false }
   });
-  // Downloads aus diesem Fenster landen direkt im Download-Ordner der App
+  // Downloads from this window go straight into the app's download folder
   audioWin.webContents.session.on('will-download', (_ev, item) => {
     item.setSavePath(path.join(db.settings.downloadFolder, item.getFilename()));
   });
